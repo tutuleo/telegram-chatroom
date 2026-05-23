@@ -2,6 +2,7 @@
   "name": "telegram-chatroom",
   "version": "1.0.0",
   "description": "Telegram风格的在线多人聊天室 - Vercel版",
+  "type": "module",
   "scripts": {
     "dev": "vercel dev",
     "build": "echo 'No build needed'"
