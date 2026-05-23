@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telegram 风格聊天室</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- 登录页面 -->
+  <div id="login-page">
+    <div class="login-container">
+      <div class="logo">💬</div>
+      <h1>Telegram Chat</h1>
+      <p>输入昵称开始聊天</p>
+      <input type="text" id="nickname-input" placeholder="你的昵称..." maxlength="20" autofocus>
+      <button id="login-btn" disabled>开始聊天</button>
+    </div>
+  </div>
+
+  <!-- 主应用 -->
+  <div id="app">
+    <div class="app-layout">
+      <!-- 侧边栏 -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <button class="menu-btn" id="toggle-online" title="在线用户">👥</button>
+          <div class="search-box">
+            <input type="text" id="search-input" placeholder="搜索...">
+          </div>
+        </div>
+        <div class="chat-list" id="chat-list"></div>
+      </div>
+
+      <!-- 聊天区域 -->
+      <div class="chat-area" id="chat-area">
+        <div class="empty-chat" id="empty-chat">
+          <div class="empty-icon">💬</div>
+          <p>选择一个聊天开始对话</p>
+        </div>
+
+        <div class="chat-header" id="chat-header" style="display:none;">
+          <div class="avatar" id="header-avatar"></div>
+          <div class="header-info">
+            <div class="header-name" id="header-name"></div>
+            <div class="header-status" id="header-status"></div>
+          </div>
+          <div class="header-actions">
+            <button title="更多">⋯</button>
+          </div>
+        </div>
+
+        <div class="messages-container" id="messages-container" style="display:none;"></div>
+
+        <div class="typing-indicator" id="typing-indicator" style="display:none;">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span id="typing-text"></span>
+        </div>
+
+        <div class="input-area" id="input-area" style="display:none;">
+          <div class="input-wrapper">
+            <div class="input-actions">
+              <button id="attach-btn" title="发送文件">📎</button>
+              <button id="image-btn" title="发送图片">🖼️</button>
+            </div>
+            <textarea class="message-input" id="message-input" placeholder="写消息..." rows="1"></textarea>
+            <button class="send-btn" id="send-btn" title="发送">➤</button>
+          </div>
+          <input type="file" id="file-input" style="display:none;" multiple>
+          <input type="file" id="image-input" style="display:none" accept="image/*" multiple>
+        </div>
+      </div>
+
+      <!-- 在线用户面板 -->
+      <div class="online-panel" id="online-panel">
+        <div class="panel-header">在线用户</div>
+        <div id="online-users-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图片预览 -->
+  <div class="image-preview-overlay" id="image-preview">
+    <button class="close-btn" id="close-preview">✕</button>
+    <img id="preview-image" src="" alt="">
+  </div>
+
+  <!-- 拖拽上传 -->
+  <div class="drag-overlay" id="drag-overlay">
+    <div class="drag-box">
+      <div class="icon">📤</div>
+      <p>拖放文件到这里发送</p>
+    </div>
+  </div>
+
+  <script src="/js/chat.js"></script>
+</body>
+</html>
